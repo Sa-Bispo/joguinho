@@ -155,7 +155,7 @@ function App() {
           </div>
         </section>
 
-        <section className="game-board" style={{ gridTemplateColumns: `repeat(${columns}, minmax(120px, 1fr))` }}>
+        <section className={`game-board cols-${columns}`}>
           {cards.map((card, index) => {
             const isFlipped = flipped.includes(index) || matched.includes(card.id);
             return (
