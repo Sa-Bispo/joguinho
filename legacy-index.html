@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Memória - Pares com Imagens</title>
+    <link rel="stylesheet" href="legacy-styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Memória Visual 🌿</h1>
+        <p class="subtitle">Jogue com as imagens da pasta <strong>imagine</strong> e encontre todos os pares.</p>
+        
+        <div class="info-bar">
+            <div class="info-item">
+                <p>Movimentos</p>
+                <div class="value" id="moves">0</div>
+            </div>
+            <div class="info-item">
+                <p>Pares Encontrados</p>
+                <div class="value" id="pairs"><span id="pairsFound">0</span>/<span id="totalPairs">4</span></div>
+            </div>
+            <div class="info-item">
+                <p>Tempo</p>
+                <div class="value" id="timer">0s</div>
+            </div>
+        </div>
+
+        <div class="game-board" id="gameBoard"></div>
+
+        <div class="buttons">
+            <button class="btn-difficulty" id="easyBtn" onclick="setDifficulty(2, 'easy')">Fácil (4 cartas)</button>
+            <button class="btn-difficulty active" id="normalBtn" onclick="setDifficulty(4, 'normal')">Normal (8 cartas)</button>
+            <button class="btn-difficulty" id="hardBtn" onclick="setDifficulty(6, 'hard')">Difícil (12 cartas)</button>
+            <button class="btn-restart" onclick="initGame()">🔄 Reiniciar</button>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="emoji">🖼️</div>
+                <p>Pares surpresa</p>
+            </div>
+            <div class="legend-item">
+                <div class="emoji">🌿</div>
+                <p>Visual natural</p>
+            </div>
+            <div class="legend-item">
+                <div class="emoji">✨</div>
+                <p>Animações suaves</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cardImages = [
+            'image/1371a002-ef6a-4072-b60a-ea86c6e96e60.png',
+            'image/2c158264-a606-465c-b4c7-892515518b33.png',
+            'image/56d58702-fe5f-48c2-9c03-7670d95a9356.png',
+            'image/8a475d7c-3a24-4266-9edf-b357960d84c8.png',
+            'image/d1bc6af4-ac07-4298-8c47-f6880772382c.png',
+            'image/e6dc36fb-96ea-4444-aad2-5be7b70a9b3a.png'
+        ];
+
+        let cards = [];
+        let flippedCards = [];
+        let matchedCards = [];
+        let moves = 0;
+        let pairsFound = 0;
+        let totalPairs = 4;
+        let gameDifficulty = 'normal';
+        let gameStarted = false;
+        let gameEnded = false;
+        let timer = 0;
+        let timerInterval = null;
+
+        function createDeck(pairsCount) {
+            const deck = [];
+
+            for (let i = 0; i < pairsCount; i++) {
+                const image = cardImages[i];
+                deck.push(image, image);
+            }
+
+            return shuffleArray(deck);
+        }
+
+        function shuffleArray(arr) {
+            const newArr = [...arr];
+            for (let i = newArr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+            }
+            return newArr;
+        }
+
+        function initGame() {
+            cards = createDeck(totalPairs);
+            flippedCards = [];
+            matchedCards = [];
+            moves = 0;
+            pairsFound = 0;
+            gameStarted = false;
+            gameEnded = false;
+            timer = 0;
+            
+            clearInterval(timerInterval);
+            
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('pairsFound').textContent = '0';
+            document.getElementById('timer').textContent = '0s';
+            
+            renderBoard();
+        }
+
+        function renderBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            const columns = cards.length <= 4 ? 2 : 4;
+            board.style.gridTemplateColumns = `repeat(${columns}, minmax(120px, 1fr))`;
+
+            cards.forEach((imagePath, index) => {
+                const card = document.createElement('button');
+                card.className = 'card';
+                card.dataset.index = index;
+                card.dataset.image = imagePath;
+                card.innerHTML = `
+                    <span class="card-inner">
+                        <span class="card-face card-back">🔍</span>
+                        <span class="card-face card-front"></span>
+                    </span>
+                `;
+
+                card.addEventListener('click', () => flipCard(card, index));
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard(cardElement, index) {
+            if (!gameStarted) {
+                gameStarted = true;
+                startTimer();
+            }
+
+            if (flippedCards.length >= 2) return;
+            if (flippedCards.includes(index)) return;
+            if (matchedCards.includes(index)) return;
+            if (gameEnded) return;
+
+            flippedCards.push(index);
+            cardElement.classList.add('flipped');
+            const cardFront = cardElement.querySelector('.card-front');
+            cardFront.style.backgroundImage = `url('${cards[index]}')`;
+            cardFront.style.backgroundSize = 'cover';
+            cardFront.style.backgroundPosition = 'center';
+
+            if (flippedCards.length === 2) {
+                moves++;
+                updateStat('moves', moves);
+                checkMatch();
+            }
+        }
+
+        function updateStat(id, value) {
+            const el = document.getElementById(id);
+            el.textContent = value;
+            el.classList.add('pulse');
+            setTimeout(() => el.classList.remove('pulse'), 250);
+        }
+
+        function checkMatch() {
+            const [index1, index2] = flippedCards;
+            const card1 = document.querySelector(`[data-index="${index1}"]`);
+            const card2 = document.querySelector(`[data-index="${index2}"]`);
+
+            if (cards[index1] === cards[index2]) {
+                // Acertou!
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedCards.push(index1, index2);
+                pairsFound++;
+                updateStat('pairsFound', pairsFound);
+
+                flippedCards = [];
+
+                if (pairsFound === totalPairs) {
+                    endGame();
+                }
+            } else {
+                // Errou
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.querySelector('.card-front').style.backgroundImage = '';
+                    card2.querySelector('.card-front').style.backgroundImage = '';
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timer++;
+                document.getElementById('timer').textContent = timer + 's';
+            }, 1000);
+        }
+
+        function endGame() {
+            gameEnded = true;
+            clearInterval(timerInterval);
+            
+            setTimeout(() => {
+                const minutes = Math.floor(timer / 60);
+                const seconds = timer % 60;
+                const timeStr = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+                
+                let difficultyName = 'Normal';
+                if (gameDifficulty === 'easy') difficultyName = 'Fácil';
+                if (gameDifficulty === 'hard') difficultyName = 'Difícil';
+                
+                alert(`🎉 Parabéns!\n\nDificuldade: ${difficultyName}\nMovimentos: ${moves}\nTempo: ${timeStr}`);
+            }, 300);
+        }
+
+        function setDifficulty(pairsCount, difficulty) {
+            totalPairs = pairsCount;
+            gameDifficulty = difficulty;
+            document.getElementById('totalPairs').textContent = pairsCount;
+            
+            // Atualizar botões ativos
+            document.querySelectorAll('.btn-difficulty').forEach(btn => btn.classList.remove('active'));
+            if (difficulty === 'easy') document.getElementById('easyBtn').classList.add('active');
+            else if (difficulty === 'normal') document.getElementById('normalBtn').classList.add('active');
+            else if (difficulty === 'hard') document.getElementById('hardBtn').classList.add('active');
+            
+            initGame();
+        }
+
+        // Iniciar o jogo
+        initGame();
+    </script>
+</body>
+</html>
