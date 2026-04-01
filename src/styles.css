@@ -1,190 +1,244 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* ============================================================
+   Windows 2000 / Classic Win32 Theme
+   ============================================================ */
 
 :root {
-  color-scheme: dark;
-  color: #1f2b26;
-  background: #152b22;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --win-bg: #d4d0c8;
+  --win-face: #d4d0c8;
+  --win-shadow: #808080;
+  --win-dark-shadow: #404040;
+  --win-highlight: #ffffff;
+  --win-light-shadow: #dfdfdf;
+  --win-caption-from: #000080;
+  --win-caption-to: #1084d0;
+  --win-caption-text: #ffffff;
+  --win-text: #000000;
+  --win-disabled: #808080;
+  --win-selected: #000080;
+  --win-selected-text: #ffffff;
+  --win-green: #008000;
+  --win-red: #800000;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html,
-body,
-#root {
-  margin: 0;
+html, body, #root {
   min-height: 100%;
 }
 
 body {
   min-height: 100vh;
-  margin: 0;
-  color: #2a3c34;
-  background: url("/image/back.png") center/cover fixed no-repeat;
-  font: 16px 'Inter', system-ui, sans-serif;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+  background-color: #008080; /* Classic Win2k teal desktop */
+  background-image: none;
+  font-family: 'Tahoma', 'MS Sans Serif', Arial, sans-serif;
+  font-size: 11px;
+  color: var(--win-text);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  image-rendering: pixelated;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.14);
-  pointer-events: none;
-  backdrop-filter: blur(12px);
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.18), transparent 28%),
-    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.08), transparent 25%);
-  pointer-events: none;
+/* Remove modern backdrop effects */
+body::before, body::after {
+  display: none;
 }
 
 button {
-  font: inherit;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
 }
+
+/* ============================================================
+   Classic raised / sunken border mixins via box-shadow
+   ============================================================ */
+
+/* Raised panel (window edge) */
+.raised {
+  border-top: 2px solid var(--win-highlight);
+  border-left: 2px solid var(--win-highlight);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-dark-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light-shadow),
+    inset -1px -1px 0 var(--win-shadow);
+}
+
+/* Sunken inset (input boxes, game board) */
+.sunken {
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+}
+
+/* ============================================================
+   App Shell – desktop area
+   ============================================================ */
 
 .app-shell {
   min-height: 100vh;
   display: grid;
-  place-items: center;
-  padding: 32px 18px;
+  place-items: start center;
+  padding: 24px 12px 48px;
   position: relative;
-  overflow: hidden;
+  overflow: auto;
 }
 
-.app-shell::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.22), transparent 22%),
-    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.14), transparent 20%),
-    radial-gradient(circle at 50% 80%, rgba(24, 44, 34, 0.14), transparent 20%);
-  pointer-events: none;
-}
-
+.app-shell::before,
 .app-shell::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 18%);
-  opacity: 0.8;
-  pointer-events: none;
+  display: none;
 }
+
+/* ============================================================
+   Main window container
+   ============================================================ */
 
 .container {
   width: min(100%, 860px);
-  background: rgba(255, 255, 255, 0.22);
-  border-radius: 38px;
-  padding: 36px 36px 24px;
-  box-shadow: 0 48px 120px rgba(24, 44, 35, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  backdrop-filter: blur(40px) saturate(1.2);
-  -webkit-backdrop-filter: blur(40px) saturate(1.2);
-  position: relative;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-highlight);
+  border-left: 2px solid var(--win-highlight);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-dark-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light-shadow),
+    inset -1px -1px 0 var(--win-shadow),
+    2px 2px 0 #000;
+  padding: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .container::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(65, 167, 126, 0.45), rgba(87, 126, 171, 0.3));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask-composite: exclude;
-  pointer-events: none;
+  display: none;
 }
+
+/* Window title bar */
+.container::before {
+  display: block !important;
+  content: '';
+  position: static;
+}
+
+/* ============================================================
+   Hero card → Title bar
+   ============================================================ */
 
 .hero-card {
-  text-align: center;
-  margin-bottom: 32px;
+  background: linear-gradient(to right, var(--win-caption-from), var(--win-caption-to));
+  color: var(--win-caption-text);
+  padding: 4px 8px 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0;
+  text-align: left;
+  border-bottom: 1px solid var(--win-dark-shadow);
   position: relative;
-}
-
-.hero-card h1 {
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
-  margin: 0;
-  letter-spacing: -0.06em;
-  color: #1f3d2e;
-  text-shadow: 0 6px 18px rgba(17, 41, 30, 0.12);
-}
-
-.hero-card p {
-  color: #4b5b52;
-  margin: 14px auto 0;
-  max-width: 620px;
-  font-size: 1.02rem;
-  line-height: 1.6;
 }
 
 .hero-card::after {
-  content: '';
-  width: 104px;
-  height: 4px;
-  background: linear-gradient(90deg, rgba(103, 156, 104, 0.8), rgba(91, 115, 173, 0.8));
-  display: block;
-  margin: 20px auto 0;
-  border-radius: 999px;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+  display: none;
 }
 
+.hero-card h1 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--win-caption-text);
+  letter-spacing: 0;
+  text-shadow: none;
+  margin: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-card p {
+  font-size: 11px;
+  color: var(--win-caption-text);
+  margin: 0;
+  opacity: 0.85;
+  max-width: none;
+  line-height: 1.2;
+}
+
+/* Window control buttons in title bar */
+.hero-card::after {
+  display: none;
+}
+
+/* Content area padding */
 .info-bar {
   display: grid;
   grid-template-columns: repeat(3, minmax(140px, 1fr));
-  gap: 18px;
-  margin-bottom: 28px;
+  gap: 0;
+  margin: 8px 8px 8px;
+  padding: 6px;
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+  background: var(--win-face);
+  gap: 8px;
 }
 
 .info-item {
-  position: relative;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(97, 157, 113, 0.16);
-  border-radius: 24px;
-  padding: 20px 20px 18px;
-  display: grid;
-  gap: 10px;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+  border-radius: 0;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   text-align: center;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: none;
   overflow: hidden;
 }
 
 .info-item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.48), transparent 32%);
-  opacity: 0.5;
-  pointer-events: none;
+  display: none;
 }
 
 .info-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(35, 80, 55, 0.14);
+  transform: none;
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
 }
 
 .info-item span {
-  font-size: 0.78rem;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #4f6c52;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--win-text);
 }
 
 .value {
-  font-size: 2.3rem;
-  font-weight: 800;
-  color: #1f3d2e;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--win-caption-from);
+  font-family: 'Courier New', monospace;
 }
 
 .pulse {
@@ -196,74 +250,116 @@ button {
   50% { transform: scale(1.08); }
 }
 
+/* ============================================================
+   Game Board
+   ============================================================ */
+
 .game-board {
   display: grid;
-  gap: 16px;
-  margin-bottom: 26px;
-  padding: 28px;
-  border-radius: 32px;
-  background: rgba(255, 255, 255, 0.26);
-  border: 1px solid rgba(255, 255, 255, 0.44);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 18px 45px rgba(14, 34, 22, 0.12);
-  backdrop-filter: blur(32px);
+  gap: 8px;
+  margin: 0 8px 8px;
+  padding: 10px;
+  border-radius: 0;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+  backdrop-filter: none;
 }
+
+/* ============================================================
+   Cards – raised buttons that "press in" when flipped
+   ============================================================ */
 
 .card {
   width: 100%;
   aspect-ratio: 1;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 26px;
-  padding: 0;
-  background: rgba(255, 255, 255, 0.12);
-  perspective: 1200px;
+  border-radius: 0;
+  padding: 2px;
+  background: var(--win-face);
+  perspective: none;
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  /* Raised button look */
+  border-top: 2px solid var(--win-highlight);
+  border-left: 2px solid var(--win-highlight);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-dark-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light-shadow),
+    inset -1px -1px 0 var(--win-shadow);
+  transition: none;
+}
+
+.card:active {
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+}
+
+.card.flipped {
+  /* Pressed / sunken state */
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+}
+
+.card.matched {
+  border-color: var(--win-green);
+  background: #e6ffe6;
 }
 
 .card-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: inherit;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-  box-shadow: 0 12px 34px rgba(14, 29, 21, 0.18);
+  border-radius: 0;
+  transition: none;
+  box-shadow: none;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--win-face);
 }
 
 .card-face {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  border-radius: 0;
   overflow: hidden;
-  transition: opacity 0.18s ease;
+  transition: opacity 0.1s;
 }
 
 .card-back {
-  background: linear-gradient(135deg, rgba(96, 166, 118, 0.96) 0%, rgba(36, 73, 55, 0.98) 100%);
+  background: var(--win-face);
   display: grid;
   place-items: center;
-  color: rgba(250, 253, 250, 0.96);
-  font-size: 2.2rem;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
+  color: var(--win-caption-from);
+  font-size: 1.6rem;
+  box-shadow: none;
   opacity: 1;
 }
 
 .card-front {
-  background-color: #f7faf6;
+  background-color: #ffffff;
   background-size: cover;
   background-position: center;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  box-shadow: none;
   opacity: 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: none;
 }
 
 .card-front::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.1));
-  pointer-events: none;
+  display: none;
 }
 
 .card.flipped .card-front {
@@ -276,72 +372,94 @@ button {
 
 .card:not(.flipped):hover .card-inner,
 .card.flipped:hover .card-inner {
-  transform: translateY(-3px);
+  transform: none;
 }
 
-.card.matched .card-inner {
-  box-shadow: 0 0 0 2px rgba(98, 173, 123, 0.35);
-}
-
-.card.matched .card-inner {
-  box-shadow: 0 0 0 2px rgba(81, 155, 109, 0.35);
-}
+/* ============================================================
+   Controls
+   ============================================================ */
 
 .controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 14px;
+  gap: 6px;
   align-items: center;
-  margin-bottom: 28px;
+  margin: 0 8px 8px;
+  padding: 6px;
+  background: var(--win-face);
+  border-top: 1px solid var(--win-shadow);
 }
 
 .difficulty-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
 }
 
+/* Classic Win2k button */
 button.btn-difficulty,
 button.btn-restart {
-  border: none;
-  border-radius: 999px;
-  padding: 12px 22px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-button.btn-difficulty {
-  background: rgba(255, 255, 255, 0.92);
-  color: #2f4f3d;
-  box-shadow: 0 8px 20px rgba(27, 62, 42, 0.12);
-  border: 1px solid rgba(255,255,255,0.6);
-}
-
-button.btn-difficulty.active {
-  background: linear-gradient(135deg, #66b17c 0%, #2e7c57 100%);
-  color: #fff;
-  box-shadow: 0 10px 26px rgba(34, 80, 51, 0.18);
+  background: var(--win-face);
+  color: var(--win-text);
+  border-top: 2px solid var(--win-highlight);
+  border-left: 2px solid var(--win-highlight);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-dark-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light-shadow),
+    inset -1px -1px 0 var(--win-shadow);
+  border-radius: 0;
+  padding: 4px 14px;
+  font-weight: normal;
+  min-height: 23px;
+  transition: none;
 }
 
 button.btn-difficulty:hover,
 button.btn-restart:hover {
-  transform: translateY(-2px);
+  transform: none;
+}
+
+button.btn-difficulty:active,
+button.btn-restart:active {
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+  padding-top: 5px;
+  padding-left: 15px;
+}
+
+button.btn-difficulty.active {
+  background: var(--win-selected);
+  color: var(--win-selected-text);
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
 }
 
 button.btn-restart {
-  background: linear-gradient(135deg, #4e8a60 0%, #2a5f42 100%);
-  color: white;
-  min-width: 140px;
-  box-shadow: 0 10px 26px rgba(24, 58, 36, 0.2);
-  border: 1px solid rgba(255,255,255,0.28);
+  background: var(--win-face);
+  color: var(--win-text);
+  min-width: 100px;
 }
+
+/* ============================================================
+   Intro overlay → Win2k dialog box
+   ============================================================ */
 
 .intro-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(24, 38, 30, 0.7);
+  background: rgba(0, 0, 0, 0.4);
   display: grid;
   place-items: center;
   z-index: 60;
@@ -349,52 +467,106 @@ button.btn-restart {
 }
 
 .intro-card {
-  width: min(100%, 520px);
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: 28px;
-  padding: 34px 28px;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  text-align: center;
+  width: min(100%, 420px);
+  background: var(--win-face);
+  border-radius: 0;
+  padding: 0;
+  /* Dialog window border */
+  border-top: 2px solid var(--win-highlight);
+  border-left: 2px solid var(--win-highlight);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-dark-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light-shadow),
+    inset -1px -1px 0 var(--win-shadow),
+    3px 3px 0 #000;
+  text-align: left;
 }
 
+/* Title bar for dialog */
 .intro-card h2 {
-  margin: 0 0 10px;
-  font-size: 2rem;
-  color: #21432d;
+  background: linear-gradient(to right, var(--win-caption-from), var(--win-caption-to));
+  color: var(--win-caption-text);
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
+/* Tiny dialog icon in title */
+.intro-card h2::before {
+  content: '🎮';
+  font-size: 12px;
+}
+
+/* Body of dialog */
 .intro-card p {
-  margin: 0 0 20px;
-  color: #5c7567;
-  font-size: 1rem;
+  margin: 12px 16px 6px;
+  color: var(--win-text);
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .intro-list {
   list-style: none;
-  margin: 0 0 26px;
-  padding: 0;
+  margin: 8px 16px 12px;
+  padding: 4px;
   text-align: left;
+  /* Sunken list panel */
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+  background: #ffffff;
 }
 
 .intro-list li {
-  padding: 10px 14px;
-  border-radius: 16px;
-  margin-bottom: 10px;
-  background: rgba(111, 173, 124, 0.14);
-  color: #2f4f3d;
-  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 0;
+  margin-bottom: 0;
+  background: transparent;
+  color: var(--win-text);
+  font-weight: normal;
+  font-size: 11px;
+  border-bottom: 1px solid var(--win-light-shadow);
+}
+
+.intro-list li:last-child {
+  border-bottom: none;
+}
+
+.intro-list li:hover {
+  background: var(--win-selected);
+  color: var(--win-selected-text);
+}
+
+/* Button row at bottom of dialog */
+.intro-card:has(.intro-btn) {
+  padding-bottom: 0;
 }
 
 button.btn-restart.intro-btn {
-  width: 100%;
-  min-width: auto;
+  display: block;
+  margin: 12px auto 16px;
+  min-width: 90px;
+  width: auto;
 }
+
+/* ============================================================
+   Finish modal → Win2k dialog
+   ============================================================ */
 
 .finish-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(20, 35, 28, 0.55);
+  background: rgba(0, 0, 0, 0.4);
   display: grid;
   place-items: center;
   z-index: 50;
@@ -402,63 +574,108 @@ button.btn-restart.intro-btn {
 }
 
 .finish-modal {
-  width: min(100%, 460px);
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: 28px;
-  padding: 32px 28px;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(18px);
-  text-align: center;
+  width: min(100%, 400px);
+  background: var(--win-face);
+  border-radius: 0;
+  padding: 0;
+  border-top: 2px solid var(--win-highlight);
+  border-left: 2px solid var(--win-highlight);
+  border-bottom: 2px solid var(--win-dark-shadow);
+  border-right: 2px solid var(--win-dark-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--win-light-shadow),
+    inset -1px -1px 0 var(--win-shadow),
+    3px 3px 0 #000;
+  backdrop-filter: none;
+  text-align: left;
 }
 
 .finish-header {
+  background: linear-gradient(to right, var(--win-caption-from), var(--win-caption-to));
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 4px 8px;
+  margin-bottom: 0;
 }
 
 .finish-header span {
-  font-size: 2.6rem;
+  font-size: 14px;
 }
 
 .finish-modal h2 {
   margin: 0;
-  font-size: 2rem;
-  color: #21432d;
+  font-size: 11px;
+  color: var(--win-caption-text);
+  font-weight: 700;
 }
 
-.finish-modal p {
-  color: #52635d;
-  margin: 0 0 24px;
+.finish-modal > p {
+  color: var(--win-text);
+  margin: 10px 14px 10px;
+  font-size: 11px;
 }
 
 .finish-stats {
   display: grid;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 0;
+  margin: 0 14px 10px;
+  /* Sunken list panel */
+  border-top: 2px solid var(--win-dark-shadow);
+  border-left: 2px solid var(--win-dark-shadow);
+  border-bottom: 2px solid var(--win-highlight);
+  border-right: 2px solid var(--win-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-light-shadow);
+  background: #ffffff;
 }
 
 .finish-stat {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(167, 210, 172, 0.35);
+  padding: 4px 10px;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--win-light-shadow);
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.finish-stat:last-child {
+  border-bottom: none;
 }
 
 .finish-stat span {
-  color: #5b7561;
-  font-weight: 700;
+  color: var(--win-text);
+  font-weight: normal;
+  font-size: 11px;
 }
 
 .finish-stat strong {
-  color: #1f3d2e;
+  color: var(--win-caption-from);
+  font-size: 11px;
 }
+
+.finish-modal > button.btn-restart {
+  display: block;
+  margin: 10px auto 14px;
+}
+
+/* ============================================================
+   Status bar at bottom of main window
+   ============================================================ */
+
+.controls::after {
+  content: '';
+  display: none;
+}
+
+/* ============================================================
+   Responsive overrides
+   ============================================================ */
 
 @media (max-width: 720px) {
   .info-bar {
@@ -473,11 +690,10 @@ button.btn-restart.intro-btn {
 
 @media (max-width: 520px) {
   .game-board {
-    grid-template-columns: repeat(2, minmax(100px, 1fr));
+    grid-template-columns: repeat(2, minmax(80px, 1fr)) !important;
   }
 
-  .info-bar,
-  .legend {
+  .info-bar {
     grid-template-columns: 1fr;
   }
 
@@ -487,15 +703,7 @@ button.btn-restart.intro-btn {
 }
 
 @media (max-width: 400px) {
-  .game-board {
-    grid-template-columns: 1fr;
-  }
-
   .container {
-    padding: 24px;
-  }
-
-  .hero-card p {
-    font-size: 0.95rem;
+    padding: 0;
   }
 }
